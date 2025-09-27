@@ -1,0 +1,1 @@
+Natural-language Q&A over a League of Legends database (SQLite).

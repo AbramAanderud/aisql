@@ -1,0 +1,100 @@
+
+
+> which teams performed the best
+{
+  "question": "which teams performed the best",
+  "sql": "\nSELECT t.name, SUM(mp.kills) AS total_kills FROM MatchParticipants mp JOIN Team t ON t.team_id=mp.team_id GROUP BY t.team_id ORDER BY total_kills DESC LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x0000020478693730>, <sqlite3.Row object at 0x0000020478693580>]",
+  "friendlyResponse": "The team that performed the best is the \"Cloud Drake Crew,\" with a total of 24 kills. The \"Baron Hunters\" followed with 14 kills.",
+  "error": "None"
+}
+
+
+> who are the best support players across the games
+{
+  "question": "who are the best support players across the games",
+  "sql": "\nSELECT p.summoner_name, SUM(mp.kills + mp.assists) AS total_contributions FROM MatchParticipants mp JOIN Player p ON p.player_id=mp.player_id WHERE p.role='Support' GROUP BY p.player_id ORDER BY total_contributions DESC LIMIT 200\n",
+  "queryRawResponse": "[]",
+  "friendlyResponse": "No results.",
+  "error": "None"
+}
+
+
+> who are the best players for each role
+{
+  "question": "who are the best players for each role",
+  "sql": "\nSELECT mp.role, p.summoner_name, SUM(mp.kills) AS total_kills FROM MatchParticipants mp JOIN Player p ON p.player_id=mp.player_id GROUP BY mp.role, p.summoner_name ORDER BY mp.role, total_kills DESC LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786BDFF0>, <sqlite3.Row object at 0x00000204786BEE00>, <sqlite3.Row object at 0x00000204786BE170>, <sqlite3.Row object at 0x00000204786BE1D0>, <sqlite3.Row object at 0x00000204786BE6E0>, <sqlite3.Row object at 0x00000204786BE710>, <sqlite3.Row object at 0x00000204786BE740>, <sqlite3.Row object at 0x00000204786BE7D0>, <sqlite3.Row object at 0x00000204786BE7A0>, <sqlite3.Row object at 0x00000204786BE770>]",
+  "friendlyResponse": "The best players for each role based on total kills are as follows:\n\n- **ADC**: SharpShooter (8 kills)\n- **JUNGLE**: SmiteKing (4 kills)\n- **MID**: MidMage (7 kills)\n- **SUPPORT**: WardLord (1 kill)\n- **TOP**: TopCat (5 kills)",
+  "error": "None"
+}
+
+
+> how long does the average game go for
+{
+  "question": "how long does the average game go for",
+  "sql": "\nSELECT AVG(duration_seconds) AS average_game_duration FROM \"Match\" LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786F4490>]",
+  "friendlyResponse": "The average game lasts for about 1985 seconds, which is roughly 33 minutes.",
+  "error": "None"
+}
+
+
+> what is the best possible team roster
+{
+  "question": "what is the best possible team roster",
+  "sql": "\nSELECT t.name AS team_name, p.summoner_name, c.name AS champion FROM Team t JOIN Player p ON p.team_id=t.team_id JOIN MatchParticipants mp ON mp.player_id=p.player_id JOIN Champion c ON c.champion_id=mp.champion_id GROUP BY t.team_id, p.player_id ORDER BY t.name, p.summoner_name LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786F6650>, <sqlite3.Row object at 0x00000204786F6860>, <sqlite3.Row object at 0x00000204786F6890>, <sqlite3.Row object at 0x00000204786F68C0>, <sqlite3.Row object at 0x00000204786F68F0>, <sqlite3.Row object at 0x00000204786F6980>, <sqlite3.Row object at 0x00000204786F6950>, <sqlite3.Row object at 0x00000204786F6920>, <sqlite3.Row object at 0x00000204786F69B0>, <sqlite3.Row object at 0x00000204786F7220>]",
+  "friendlyResponse": "The best possible team roster combines champions that work well together. From the given teams, both \"Baron Hunters\" and \"Cloud Drake Crew\" have similar champion selections. Each team has the same champions: Orianna, Jinx, Thresh, Aatrox, and Lee Sin, but they are assigned to different players. \n\nTo form the best team, you can choose champions from either team, but you would typically want to retain different players' synergy and strategies. Here\u2019s an example of a strong roster from both teams:\n\n1. **Mid Lane**: Orianna\n2. **ADC (Attack Damage Carry)**: Jinx\n3. **Support**: Thresh \n4. **Top Lane**: Aatrox\n5. **Jungle**: Lee Sin \n\nThis combination would provide a balanced team with both crowd control and high damage potential.",
+  "error": "None"
+}
+
+
+> what champions are the best
+{
+  "question": "what champions are the best",
+  "sql": "\nSELECT c.name, AVG(mp.kills) AS avg_kills FROM MatchParticipants mp JOIN Champion c ON c.champion_id=mp.champion_id GROUP BY c.champion_id ORDER BY avg_kills DESC LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786BF1C0>, <sqlite3.Row object at 0x00000204786BF250>, <sqlite3.Row object at 0x00000204786BE8F0>, <sqlite3.Row object at 0x00000204786BEE90>, <sqlite3.Row object at 0x00000204786BEE60>]",
+  "friendlyResponse": "The best champions based on average kills are Jinx, with 6.5 kills per game, followed by Orianna with 5.0 kills. Lee Sin and Aatrox both have an average of 3.5 kills, while Thresh has a much lower average of 0.5 kills.",
+  "error": "None"
+}
+
+
+> show total damage dealt in game 1
+{
+  "question": "show total damage dealt in game 1",
+  "sql": "\nSELECT SUM(mp.dmg) AS total_damage FROM MatchParticipants mp WHERE mp.match_id=1 LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786BD150>]",
+  "friendlyResponse": "In game 1, the total damage dealt was 157,000.",
+  "error": "None"
+}
+
+
+> show all matches where the blue team wins
+{
+  "question": "show all matches where the blue team wins",
+  "sql": "\nSELECT m.match_id, m.match_date, m.patch, m.duration_seconds, m.blue_team_id, m.red_team_id FROM \"Match\" m WHERE m.winner_team_id = m.blue_team_id LIMIT 200\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x00000204786F5240>]",
+  "friendlyResponse": "The blue team won the match on September 20, 2025. The match lasted approximately 33 minutes.",
+  "error": "None"
+}
+
+
+> which lane had the biggest gold differences
+{
+  "question": "which lane had the biggest gold differences",
+  "sql": "\nSELECT mp.lane, SUM(mp.gold) AS total_gold FROM MatchParticipants mp GROUP BY mp.lane ORDER BY total_gold DESC LIMIT 1\n",
+  "queryRawResponse": "[<sqlite3.Row object at 0x0000020478704A60>]",
+  "friendlyResponse": "The lane with the biggest gold difference is BOT, with a total gold of 26,000.",
+  "error": "None"
+}
+
+
+> what character should I pick for top lane against the best team
+{
+  "question": "what character should I pick for top lane against the best team",
+  "sql": "\nSELECT c.name AS champion FROM Ban b JOIN Champion c ON c.champion_id=b.champion_id WHERE b.team_id=(SELECT team_id FROM Team ORDER BY (SELECT COUNT(*) FROM MatchParticipants mp WHERE mp.team_id=Team.team_id AND mp.win=1) DESC LIMIT 1) AND b.phase=1 AND b.side='red' ORDER BY b.pick_order\n",
+  "queryRawResponse": "[]",
+  "friendlyResponse": "No results.",
+  "error": "None"
+}
